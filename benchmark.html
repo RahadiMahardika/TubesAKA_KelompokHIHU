@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='Style.css') }}">
+
+    <title>Benchmark Binary Search</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="result benchmark-result">
+
+            <h1>Analisis Running Time</h1>
+
+            <p class="subtitle">
+                Perbandingan Binary Search Iteratif dan Rekursif
+            </p>
+
+            {% if benchmark_results %}
+
+            <!-- GRAFIK -->
+            <h2>Grafik Perbandingan Running Time</h2>
+
+            <div class="chart-container">
+
+                <canvas id="benchmarkChart"></canvas>
+
+            </div>
+
+
+            <!-- TABEL BENCHMARK -->
+            <h2>Tabel Hasil Pengujian</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Ukuran Input (n)</th>
+                            <th>Iteratif Berhasil (ms)</th>
+                            <th>Rekursif Berhasil (ms)</th>
+                            <th>Iteratif Gagal (ms)</th>
+                            <th>Rekursif Gagal (ms)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in benchmark_results %}
+
+                        <tr>
+                            <td>{{ "{:,}".format(item.size) }}</td>
+
+                            <td>
+                                {{ "%.8f"|format(item.iterative_success) }}
+                            </td>
+
+                            <td>
+                                {{ "%.8f"|format(item.recursive_success) }}
+                            </td>
+
+                            <td>
+                                {{ "%.8f"|format(item.iterative_unsuccessful) }}
+                            </td>
+
+                            <td>
+                                {{ "%.8f"|format(item.recursive_unsuccessful) }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ANALISIS KOMPLEKSITAS -->
+            <h2>Analisis Kompleksitas Algoritma</h2>
+
+            <p>
+                <strong>Binary Search Iteratif:</strong>
+                memiliki kompleksitas waktu O(log n) untuk pencarian
+                posisi pertama suatu nilai, baik pada kasus terbaik,
+                rata-rata, maupun terburuk pada implementasi ini.
+            </p>
+
+            <p>
+                <strong>Binary Search Rekursif:</strong>
+                memiliki kompleksitas waktu O(log n) untuk pencarian
+                posisi pertama suatu nilai, baik pada kasus terbaik,
+                rata-rata, maupun terburuk pada implementasi ini.
+            </p>
+
+            <p>
+                Kedua algoritma memiliki kompleksitas waktu yang sama,
+                yaitu O(log n), karena setiap langkah membagi ruang
+                pencarian menjadi dua bagian.
+            </p>
+
+            <p>
+                Perbedaannya terletak pada cara implementasi.
+                Binary Search Iteratif menggunakan perulangan,
+                sedangkan Binary Search Rekursif menggunakan
+                pemanggilan fungsi secara berulang.
+            </p>
+
+
+            <!-- KETERANGAN PENGUJIAN -->
+            <h2>Keterangan Pengujian</h2>
+
+            <p>
+                Dataset asli memiliki jumlah destinasi yang terbatas.
+                Oleh karena itu, pengujian ukuran input hingga 100.000
+                menggunakan data sintetis yang dibentuk dari
+                pengulangan nilai rating dataset asli.
+            </p>
+
+            <p>
+                Data sintetis digunakan hanya untuk eksperimen
+                running time, bukan sebagai data destinasi wisata
+                pada hasil pencarian.
+            </p>
+
+            <p>
+                Pengujian pencarian berhasil menggunakan lima target
+                yang diambil dari beberapa posisi data. Waktu yang
+                ditampilkan merupakan rata-rata pengukuran kelima
+                target tersebut. Pengujian pencarian gagal menggunakan
+                target yang tidak terdapat dalam data.
+            </p>
+
+
+            {% else %}
+
+            <p>Data benchmark tidak tersedia.</p>
+
+            {% endif %}
+
+
+            <!-- TOMBOL KEMBALI -->
+            <a href="{{ url_for('index') }}" class="back-button">
+                Kembali ke Pencarian
+            </a>
+
+        </div>
+
+    </div>
+
+
+    {% if benchmark_results %}
+
+    <!-- DATA BENCHMARK DALAM FORMAT JSON -->
+    <script id="benchmark-data" type="application/json">
+        {{ benchmark_results | tojson }}
+    </script>
+
+
+    <!-- SCRIPT GRAFIK -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Membaca data JSON dari HTML
+            const benchmarkData = JSON.parse(
+                document.getElementById("benchmark-data").textContent
+            );
+
+            // Mengambil data ukuran input
+            const sizes = benchmarkData.map(item => item.size);
+
+            // Mengambil waktu pencarian berhasil
+            const iterativeSuccess = benchmarkData.map(
+                item => item.iterative_success
+            );
+
+            const recursiveSuccess = benchmarkData.map(
+                item => item.recursive_success
+            );
+
+            // Mengambil waktu pencarian tidak berhasil
+            const iterativeUnsuccessful = benchmarkData.map(
+                item => item.iterative_unsuccessful
+            );
+
+            const recursiveUnsuccessful = benchmarkData.map(
+                item => item.recursive_unsuccessful
+            );
+
+
+            // Membuat grafik
+            const canvas = document.getElementById("benchmarkChart");
+
+            new Chart(canvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: sizes.map(value =>
+                        value.toLocaleString("id-ID")
+                    ),
+
+                    datasets: [
+
+                        {
+                            label: "Iteratif - Berhasil",
+
+                            data: iterativeSuccess,
+
+                            borderColor: "#173f35",
+
+                            backgroundColor: "rgba(23, 63, 53, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        },
+
+                        {
+                            label: "Rekursif - Berhasil",
+
+                            data: recursiveSuccess,
+
+                            borderColor: "#e09b38",
+
+                            backgroundColor: "rgba(224, 155, 56, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        },
+
+                        {
+                            label: "Iteratif - Gagal",
+
+                            data: iterativeUnsuccessful,
+
+                            borderColor: "#2878b5",
+
+                            backgroundColor: "rgba(40, 120, 181, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        },
+
+                        {
+                            label: "Rekursif - Gagal",
+
+                            data: recursiveUnsuccessful,
+
+                            borderColor: "#b33b3b",
+
+                            backgroundColor: "rgba(179, 59, 59, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        intersect: false,
+                        mode: "index"
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            position: "bottom"
+                        },
+
+                        title: {
+                            display: true,
+                            text: "Running Time Berdasarkan Ukuran Input"
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Ukuran Input (n)"
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+
+                            title: {
+                                display: true,
+                                text: "Running Time (ms)"
+                            }
+                        }
+
+                    }
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+    {% endif %}
+
+</body>
+</html>
+```
