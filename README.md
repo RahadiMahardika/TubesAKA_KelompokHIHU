@@ -206,7 +206,7 @@ Pengujian dibagi menjadi dua kondisi:
 
 Hasil pengujian digunakan untuk membandingkan waktu eksekusi Binary Search Iterative dan Recursive.
 
-![Benchmark](https://github.com/user-attachments/assets/cdb56d19-c80b-498b-9cb5-311006d046ac)
+<img width="1228" height="897" alt="Screenshot 2026-12-31 100936" src="https://github.com/user-attachments/assets/8e22b546-883d-4e9b-a5a2-d6eb5e6df431" />
 
 ## Kesimpulan
 
