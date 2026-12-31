@@ -1,182 +1,239 @@
-# Implementasi Binary Search Iteratif dan Rekursif untuk Pencarian Destinasi Wisata Berdasarkan Rating
+# Analisis Perbandingan Algoritma Binary Search Iterative dan Recursive
 
-## 1. Identitas Anggota
+## Identitas Kelompok
 
-| NIM | Nama Lengkap |
-|---|---|
-| Fadhlan Noor Fawwaz          | 103022500108 |
-| Rahardi Mahardika Wiranggana | [Nama Anggota 2] |
-| Achmad Fasha Hidayat         | [Nama Anggota 3] |
+**Nama Kelompok:** HIHU
 
-## 2. Deskripsi Studi Kasus
+- Fadhlan Noor Fawwaz – 103022500108
+- Rahadi Mahardika Wiranggana – 103022530014
+- Achmad Fasha Hidayat – 103022500002
 
-Studi kasus yang digunakan dalam proyek ini adalah pencarian data destinasi wisata berdasarkan rating. Sistem ini dibuat untuk membantu pengguna menemukan destinasi wisata berdasarkan nilai rating tertentu dari kumpulan data destinasi wisata yang tersedia. Setiap destinasi wisata memiliki informasi berupa nama tempat wisata, kota, dan rating yang digunakan sebagai dasar pencarian.
+## Deskripsi Project
 
-Permasalahan yang dihadapi adalah bagaimana melakukan pencarian data destinasi wisata secara efisien ketika jumlah data semakin banyak. Untuk mengatasi permasalahan tersebut, digunakan algoritma Binary Search dengan dua pendekatan, yaitu iteratif dan rekursif. Sebelum proses pencarian dilakukan, seluruh data destinasi wisata diurutkan berdasarkan rating menggunakan algoritma Merge Sort. Dengan demikian, proses pencarian dapat dilakukan secara lebih efisien dibandingkan pencarian secara berurutan.
+Project ini dibuat untuk membandingkan performa algoritma Binary Search Iterative dan Binary Search Recursive dalam mencari destinasi wisata berdasarkan rating.
 
-## 3. Deskripsi Algoritma
+Data destinasi wisata diurutkan terlebih dahulu menggunakan algoritma Merge Sort. Setelah itu, kedua algoritma Binary Search digunakan untuk mencari destinasi berdasarkan rating yang dimasukkan pengguna.
 
-### 3.1 Merge Sort
+## Dataset
 
-Merge Sort merupakan algoritma pengurutan yang menggunakan konsep Divide and Conquer, yaitu membagi data menjadi beberapa bagian kecil, mengurutkannya, kemudian menggabungkan kembali bagian tersebut hingga menghasilkan data yang terurut.
+Dataset yang digunakan adalah **Indonesia Tourism Destination Dataset** dari Kaggle.
 
-Pada proyek ini, Merge Sort digunakan untuk mengurutkan seluruh data destinasi wisata berdasarkan rating secara ascending (terkecil ke terbesar). Pengurutan ini diperlukan karena Binary Search hanya dapat bekerja dengan benar pada data yang sudah terurut.
+Link dataset: https://www.kaggle.com/datasets/aprabowo/indonesia-tourism-destination
 
-**Kompleksitas waktu:** O(n log n)
+Kolom yang digunakan:
+- Place_Name: Nama tempat wisata.
+- City: Kota tempat wisata.
+- Rating: Nilai rating tempat wisata.
 
-### 3.2 Binary Search Iteratif
+## Algoritma yang Digunakan
 
-Binary Search Iteratif merupakan algoritma pencarian yang bekerja dengan membagi ruang pencarian menjadi dua bagian secara berulang menggunakan perulangan (loop). Pada setiap proses, algoritma membandingkan nilai tengah data dengan nilai target yang dicari.
+1. **Merge Sort**  
+   Mengurutkan data destinasi wisata berdasarkan rating secara ascending.
 
-Jika nilai tengah lebih kecil dari target, pencarian dilanjutkan ke bagian kanan. Sebaliknya, jika nilai tengah lebih besar dari target, pencarian dilanjutkan ke bagian kiri. Proses tersebut dilakukan hingga data ditemukan atau ruang pencarian habis.
+2. **Binary Search Iterative**  
+   Mencari rating menggunakan perulangan (while) dengan membagi area pencarian menjadi dua bagian.
 
-Pada proyek ini, Binary Search Iteratif digunakan untuk mencari destinasi wisata berdasarkan rating tertentu. Algoritma juga mencari posisi pertama dari rating yang sesuai, kemudian mengambil seluruh destinasi yang memiliki rating sama.
+3. **Binary Search Recursive**  
+   Mencari rating dengan memanggil fungsi secara berulang hingga data ditemukan atau area pencarian habis.
 
-**Kompleksitas waktu:** O(log n) untuk pencarian posisi pertama.
+Kedua algoritma mencari posisi pertama dari rating yang sesuai, kemudian mengambil seluruh destinasi yang memiliki rating tersebut.
 
-### 3.3 Binary Search Rekursif
+## Fitur Aplikasi
 
-Binary Search Rekursif merupakan algoritma pencarian yang menggunakan konsep pemanggilan fungsi secara berulang (rekursi). Algoritma ini memiliki prinsip kerja yang sama dengan Binary Search Iteratif, yaitu membagi ruang pencarian menjadi dua bagian berdasarkan perbandingan nilai tengah dengan target.
+- Menampilkan daftar destinasi wisata.
+- Mencari destinasi berdasarkan rating.
+- Menampilkan hasil pencarian menggunakan Binary Search Iterative dan Recursive.
+- Membandingkan waktu eksekusi kedua algoritma.
+- Menampilkan grafik hasil benchmark.
 
-Perbedaannya terletak pada mekanisme pengulangan. Binary Search Rekursif menggunakan pemanggilan fungsi terhadap bagian data yang lebih kecil hingga data ditemukan atau kondisi penghentian terpenuhi.
+## Cara Menjalankan Program
 
-Pada proyek ini, Binary Search Rekursif digunakan untuk mencari posisi pertama dari rating yang sesuai. Setelah posisi ditemukan, sistem mengambil seluruh destinasi wisata yang memiliki rating tersebut.
+1. Pastikan Python sudah terinstal.
+2. Install library yang dibutuhkan:
 
-**Kompleksitas waktu:** O(log n) untuk pencarian posisi pertama.
+  - pip install flask pandas
+  
 
-### 3.4 Alasan Pemilihan Algoritma
+3. Jalankan program:
 
-Merge Sort dipilih karena mampu mengurutkan data dengan kompleksitas waktu O(n log n), sehingga cocok digunakan untuk mempersiapkan data sebelum proses pencarian.
+  - python script.py
 
-Binary Search Iteratif dan Rekursif dipilih karena keduanya memiliki prinsip pencarian yang sama tetapi menggunakan mekanisme pengulangan yang berbeda. Dengan membandingkan kedua pendekatan tersebut, dapat diketahui perbedaan waktu eksekusi dan penggunaan memori dalam menyelesaikan permasalahan pencarian data destinasi wisata.
+4. Buka browser dan akses:
 
-## 4. Cara Menjalankan Aplikasi
+  - http://127.0.0.1:5000
 
-Aplikasi ini dikembangkan menggunakan Python dengan framework Flask dan library Pandas. Berikut langkah-langkah untuk menjalankan aplikasi secara lokal.
+## Hasil Implementasi
 
-### 4.1 Persyaratan Sistem
+**Halaman utama**
 
-- Python 3.x
-- Flask
-- Pandas
-- Web browser
+![Halaman utama](https://github.com/user-attachments/assets/7c2bc03b-34f1-46b8-ae49-7e747b94856a)
 
-### 4.2 Instalasi
+**Hasil pencarian destinasi wisata**
 
-**1. Clone atau download repository project.**
+![Hasil pencarian](https://github.com/user-attachments/assets/95494a7c-34bf-492f-972b-0f05cbc12d15)
 
-**2. Buka terminal atau CMD dan masuk ke direktori project.**
+**Grafik perbandingan algoritma**
 
-```bash
-cd tubes_aka
+![Grafik perbandingan](https://github.com/user-attachments/assets/a4bb7d8b-be23-4e48-a8e2-77f8992ae0f6)
+
+## Analisis Kompleksitas Algoritma
+
+Analisis dilakukan pada Binary Search Iterative dan Binary Search Recursive. Kedua algoritma memiliki cara kerja berbeda, tetapi sama-sama membagi area pencarian menjadi dua pada setiap tahap.
+
+Perlu diketahui bahwa program mencari posisi pertama dari rating yang sesuai. Jadi, ketika rating ditemukan, pencarian tidak langsung berhenti, tetapi dilanjutkan ke bagian kiri untuk memastikan tidak ada rating yang sama sebelumnya.
+
+### 1. Binary Search Iterative
+
+**Best Case**
+
+Ketika rating ditemukan pada pemeriksaan pertama, algoritma tetap melanjutkan pencarian ke bagian kiri untuk memastikan posisi pertama rating tersebut.
+
+Kompleksitas: **O(log n)**
+
+**Average Case**
+
+Pada kondisi rata-rata, algoritma membagi area pencarian menjadi dua secara berulang hingga posisi pertama rating ditemukan.
+
+Kompleksitas: **O(log n)**
+
+**Worst Case**
+
+Pada kondisi terburuk, algoritma terus membagi area pencarian hingga area pencarian habis, misalnya ketika rating tidak ditemukan.
+
+Kompleksitas: **O(log n)**
+
+**Kondisi Berhenti**
+
+Algoritma Iterative menggunakan perulangan berikut:
+
+```python
+while left <= right:
 ```
 
-**3. Install library yang dibutuhkan.**
+Ketika `left > right`, area pencarian sudah habis sehingga perulangan berhenti. Jika rating tidak ditemukan, hasilnya adalah `-1`.
 
-```bash
-python -m pip install flask pandas
+### 2. Binary Search Recursive
+
+**Best Case**
+
+Ketika rating ditemukan pada pemeriksaan pertama, fungsi tetap memanggil dirinya sendiri ke bagian kiri untuk memastikan posisi pertama rating tersebut.
+
+Kompleksitas: **O(log n)**
+
+**Average Case**
+
+Pada kondisi rata-rata, fungsi membagi area pencarian menjadi dua melalui pemanggilan rekursif hingga posisi pertama rating ditemukan.
+
+Kompleksitas: **O(log n)**
+
+**Worst Case**
+
+Pada kondisi terburuk, pemanggilan fungsi terus dilakukan hingga area pencarian habis, misalnya ketika rating tidak ditemukan.
+
+Kompleksitas: **O(log n)**
+
+**Base Case**
+
+Base case merupakan kondisi untuk menghentikan pemanggilan fungsi secara berulang. Pada program ini, kondisinya adalah:
+
+```python
+if left > right:
+    return -1
 ```
 
-**4. Pastikan dataset tersedia pada direktori `data` dengan nama `tourism.csv`.**
+Artinya, jika batas kiri sudah melewati batas kanan, data tidak ditemukan dan fungsi mengembalikan `-1`.
 
-**5. Jalankan aplikasi.**
+### 3. Perhitungan dan Alasan Kompleksitas
 
-```bash
-python src/script.py
-```
+Kedua algoritma memiliki kompleksitas waktu O(log n) karena setiap tahap mengurangi jumlah data yang diperiksa menjadi setengah dari jumlah sebelumnya.
 
-**6. Buka aplikasi melalui browser.**
+Urutan ukuran area pencarian:
 
-```text
-http://127.0.0.1:5000
-```
+- Tahap 1: n
+- Tahap 2: n/2
+- Tahap 3: n/4
+- Tahap 4: n/8
+- Tahap berikutnya terus dibagi dua.
 
-### 4.3 Struktur Direktori Project
+Untuk menghitung jumlah tahapan, digunakan rumus:
 
-```text
-tubes_aka/
+`t ≈ log₂ n`
+
+Contoh jika jumlah data adalah 1.000:
+
+`t ≈ log₂ 1000`
+
+`t ≈ 9,97`
+
+Dibulatkan menjadi sekitar 10 tahapan.
+
+**Mengapa kompleksitasnya O(log n)?**
+
+Karena jumlah data yang diperiksa tidak bertambah satu per satu, melainkan berkurang setengah pada setiap tahap. Oleh karena itu, meskipun jumlah data semakin besar, pertambahan jumlah tahap pencarian relatif kecil.
+
+Hal ini berlaku pada kedua algoritma, baik menggunakan perulangan maupun pemanggilan fungsi secara rekursif.
+
+### 4. Perbandingan Kedua Algoritma
+
+| Aspek | Iterative | Recursive |
+|---|---|---|
+| Cara kerja | Menggunakan perulangan | Memanggil fungsi berulang |
+| Best Case | O(log n) | O(log n) |
+| Average Case | O(log n) | O(log n) |
+| Worst Case | O(log n) | O(log n) |
+| Kondisi berhenti | `left > right` | Base case `left > right` |
+| Kompleksitas ruang | O(1) | O(log n) |
+
+Kedua algoritma memiliki kompleksitas waktu yang sama, yaitu O(log n). Perbedaannya terletak pada penggunaan memori. Binary Search Iterative menggunakan ruang konstan karena hanya memakai beberapa variabel, sedangkan Binary Search Recursive membutuhkan ruang tambahan untuk menyimpan pemanggilan fungsi.
+
+**Catatan:** Analisis di atas membahas pencarian posisi pertama rating. Pada fitur aplikasi, pengambilan seluruh destinasi dengan rating yang sama membutuhkan tambahan waktu O(k), sehingga total kompleksitasnya menjadi O(log n + k), dengan k sebagai jumlah hasil yang ditemukan.
+
+## Pengujian dan Benchmark
+
+Pengujian dilakukan menggunakan beberapa ukuran data:
+
+- 100 data
+- 1.000 data
+- 5.000 data
+- 10.000 data
+- 50.000 data
+- 100.000 data
+
+Setiap pengujian dilakukan sebanyak 3.000 kali untuk mendapatkan rata-rata waktu eksekusi.
+
+Pengujian dibagi menjadi dua kondisi:
+
+- **Successful Search:** Mencari rating yang tersedia di dalam data.
+- **Unsuccessful Search:** Mencari rating yang tidak tersedia di dalam data.
+
+Hasil pengujian digunakan untuk membandingkan waktu eksekusi Binary Search Iterative dan Recursive.
+
+![Benchmark](https://github.com/user-attachments/assets/cdb56d19-c80b-498b-9cb5-311006d046ac)
+
+## Kesimpulan
+
+Berdasarkan analisis, Binary Search Iterative dan Recursive memiliki kompleksitas waktu yang sama, yaitu O(log n). Keduanya mampu mempersempit area pencarian secara efisien dengan membagi data menjadi dua bagian pada setiap tahap.
+
+Perbedaan utama terdapat pada penggunaan memori. Binary Search Iterative lebih hemat memori karena menggunakan perulangan, sedangkan Binary Search Recursive membutuhkan ruang tambahan untuk pemanggilan fungsi.
+
+## Struktur Folder
+
+project/
 │
-├── data/
-│   └── tourism.csv
+├── script.py
+├── tourism_with_id.csv
+├── templates/
+│   ├── index.html
+│   └── benchmark.html
 │
-├── src/
-│   ├── script.py
-│   ├── Style.css
-│   └── templates/
-│       ├── index.html
-│       └── benchmark.html
-│
-└── README.md
-```
+└── static/
+    ├── Style.css
+    └── images/
+        └── background.jpg
 
-## 5. Screenshot Aplikasi dan Penjelasan
+## Referensi
 
-### 5.1 Tampilan Halaman Utama
-
-[Masukkan screenshot halaman utama aplikasi di sini]
-
-**Penjelasan:**
-
-Halaman utama merupakan tampilan awal aplikasi yang digunakan untuk melakukan pencarian destinasi wisata berdasarkan rating. Pengguna dapat memasukkan nilai rating yang ingin dicari dan memilih metode pencarian, yaitu Binary Search Iteratif atau Binary Search Rekursif.
-
-### 5.2 Tampilan Hasil Pencarian
-
-[Masukkan screenshot hasil pencarian di sini]
-
-**Penjelasan:**
-
-Halaman hasil pencarian menampilkan daftar destinasi wisata yang memiliki rating sesuai dengan nilai yang dimasukkan pengguna. Informasi yang ditampilkan meliputi nama destinasi, kota, dan rating. Aplikasi juga menampilkan waktu eksekusi proses pencarian.
-
-### 5.3 Tampilan Benchmark
-
-[Masukkan screenshot halaman benchmark di sini]
-
-**Penjelasan:**
-
-Halaman benchmark digunakan untuk membandingkan performa Binary Search Iteratif dan Rekursif berdasarkan ukuran data yang berbeda. Pengujian dilakukan pada beberapa ukuran input untuk mengetahui perubahan waktu eksekusi kedua algoritma.
-
-## 6. Grafik Perbandingan Running Time
-
-[Masukkan gambar grafik perbandingan running time Binary Search Iteratif dan Rekursif di sini]
-
-**Penjelasan:**
-
-Grafik digunakan untuk memperlihatkan perbandingan waktu eksekusi antara algoritma Binary Search Iteratif dan Binary Search Rekursif pada berbagai ukuran data. Pengujian dilakukan terhadap pencarian yang berhasil maupun pencarian yang tidak berhasil.
-
-Waktu eksekusi diukur menggunakan fungsi `time.perf_counter_ns()` dengan beberapa kali pengulangan untuk memperoleh rata-rata waktu pencarian.
-
-Berdasarkan grafik tersebut, dapat diamati perbedaan performa kedua algoritma ketika ukuran data bertambah.
-
-## 7. Analisis Kompleksitas Algoritma
-
-Kompleksitas algoritma dianalisis berdasarkan jumlah operasi yang dilakukan terhadap ukuran data (n).
-
-| Algoritma | Best Case | Average Case | Worst Case | Kompleksitas Ruang |
-|---|---|---|---|---|
-| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) |
-| Binary Search Iteratif | O(1) | O(log n) | O(log n) | O(1) |
-| Binary Search Rekursif | O(1) | O(log n) | O(log n) | O(log n) |
-
-**Keterangan:**
-
-- O(1): Waktu eksekusi relatif konstan.
-- O(log n): Waktu eksekusi bertambah secara logaritmik terhadap ukuran data.
-- O(n log n): Waktu eksekusi bertambah berdasarkan proses pembagian dan penggabungan data.
-- O(n): Penggunaan ruang tambahan sebanding dengan jumlah data.
-- O(log n): Penggunaan ruang tambahan berdasarkan kedalaman pemanggilan rekursif.
-
-Catatan: Kompleksitas Binary Search di atas mengacu pada pencarian posisi pertama. Proses mengambil seluruh destinasi dengan rating yang sama membutuhkan tambahan O(k), dengan k merupakan jumlah hasil yang ditemukan.
-
-## 8. Analisis Perbandingan Kedua Algoritma
-
-Berdasarkan implementasi dan pengujian yang dilakukan, Binary Search Iteratif dan Binary Search Rekursif memiliki prinsip kerja serta kompleksitas waktu yang sama, yaitu O(log n). Kedua algoritma mampu mempersempit ruang pencarian menjadi setengah pada setiap langkah sehingga pencarian dapat dilakukan secara efisien pada data yang telah diurutkan.
-
-Perbedaan kedua algoritma terletak pada mekanisme pengulangannya. Binary Search Iteratif menggunakan perulangan sehingga tidak membutuhkan pemanggilan fungsi secara berulang dan memiliki kompleksitas ruang O(1). Sementara itu, Binary Search Rekursif menggunakan pemanggilan fungsi terhadap bagian data yang lebih kecil sehingga membutuhkan ruang tambahan untuk menyimpan informasi pemanggilan fungsi dengan kompleksitas ruang O(log n).
-
-Hasil pengujian running time dapat menunjukkan perbedaan performa kedua algoritma meskipun secara teori keduanya memiliki kompleksitas waktu yang sama. Perbedaan tersebut dapat dipengaruhi oleh overhead pemanggilan fungsi rekursif, kondisi perangkat, ukuran data, dan proses pengukuran waktu. Oleh karena itu, hasil empiris tidak harus menunjukkan waktu eksekusi yang identik.
-
-Secara keseluruhan, Binary Search Iteratif dan Rekursif sama-sama sesuai digunakan untuk pencarian destinasi wisata berdasarkan rating. Namun, pendekatan iteratif memiliki keunggulan dalam penggunaan memori, sedangkan pendekatan rekursif memberikan implementasi yang lebih sederhana dalam menggambarkan konsep Divide and Conquer.
-
-## 9. Referensi
-
-[Isi referensi jurnal, buku, dokumentasi, dan sumber dataset yang digunakan di sini.]
+- Dataset: https://www.kaggle.com/datasets/aprabowo/indonesia-tourism-destination
+- Python: https://www.python.org/
+- Flask: https://flask.palletsprojects.com/
+- Pandas: https://pandas.pydata.org/
