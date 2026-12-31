@@ -233,5 +233,3 @@ project/
 
 - Dataset: https://www.kaggle.com/datasets/aprabowo/indonesia-tourism-destination
 - Python: https://www.python.org/
-- Flask: https://flask.palletsprojects.com/
-- Pandas: https://pandas.pydata.org/
