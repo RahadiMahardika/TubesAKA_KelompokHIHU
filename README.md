@@ -106,11 +106,11 @@ Kompleksitas: **O(log n)**
 
 Algoritma Iterative menggunakan perulangan berikut:
 
-```python
-while left <= right:
-```
 
-Ketika `left > right`, area pencarian sudah habis sehingga perulangan berhenti. Jika rating tidak ditemukan, hasilnya adalah `-1`.
+while left <= right:
+
+
+Ketika left > right , area pencarian sudah habis sehingga perulangan berhenti. Jika rating tidak ditemukan, hasilnya adalah -1.
 
 ### 2. Binary Search Recursive
 
@@ -136,12 +136,10 @@ Kompleksitas: **O(log n)**
 
 Base case merupakan kondisi untuk menghentikan pemanggilan fungsi secara berulang. Pada program ini, kondisinya adalah:
 
-```python
 if left > right:
     return -1
-```
 
-Artinya, jika batas kiri sudah melewati batas kanan, data tidak ditemukan dan fungsi mengembalikan `-1`.
+Artinya, jika batas kiri sudah melewati batas kanan, data tidak ditemukan dan fungsi mengembalikan -1.
 
 ### 3. Perhitungan dan Alasan Kompleksitas
 
@@ -157,13 +155,13 @@ Urutan ukuran area pencarian:
 
 Untuk menghitung jumlah tahapan, digunakan rumus:
 
-`t ≈ log₂ n`
+t ≈ log₂ n
 
 Contoh jika jumlah data adalah 1.000:
 
-`t ≈ log₂ 1000`
+t ≈ log₂ 1000
 
-`t ≈ 9,97`
+t ≈ 9,97
 
 Dibulatkan menjadi sekitar 10 tahapan.
 
@@ -181,7 +179,7 @@ Hal ini berlaku pada kedua algoritma, baik menggunakan perulangan maupun pemangg
 | Best Case | O(log n) | O(log n) |
 | Average Case | O(log n) | O(log n) |
 | Worst Case | O(log n) | O(log n) |
-| Kondisi berhenti | `left > right` | Base case `left > right` |
+| Kondisi berhenti | left > right | Base case left > right |
 | Kompleksitas ruang | O(1) | O(log n) |
 
 Kedua algoritma memiliki kompleksitas waktu yang sama, yaitu O(log n). Perbedaannya terletak pada penggunaan memori. Binary Search Iterative menggunakan ruang konstan karena hanya memakai beberapa variabel, sedangkan Binary Search Recursive membutuhkan ruang tambahan untuk menyimpan pemanggilan fungsi.
